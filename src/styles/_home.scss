@@ -16,10 +16,14 @@
 .hero-nav-arrow { width: 2.375rem; height: 2.375rem; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: rgba(255, 255, 255, .8); color: var(--rose-dark); font-size: 1.3rem; line-height: 1; cursor: pointer; transition: .25s ease; }
 .hero-nav-arrow:hover { background: var(--rose); border-color: var(--rose); color: #fff; }
 .hero-visual { position: relative; height: clamp(22rem, calc(100svh - 14.5rem), 38.75rem); }
-.hero-curve-accent { position: absolute; inset: 4% 4% 0; border-radius: 48% 52% 46% 54% / 55% 50% 50% 45%; background: radial-gradient(circle at 40% 40%, rgba(244, 218, 207, .9), rgba(253, 244, 239, .3) 70%, transparent); border: 1px solid rgba(201, 139, 121, .25); }
+.hero-curve-accent { position: absolute; inset: 6% 2% 4%; border-radius: 50%; background: radial-gradient(circle at 50% 45%, rgba(244, 218, 207, .85), rgba(253, 244, 239, .25) 68%, transparent); }
 .hero-image-stage { position: absolute; inset: 0; }
-.hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; opacity: 0; transition: opacity .85s ease; -webkit-mask-image: radial-gradient(ellipse 52% 55% at 50% 46%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 52% 55% at 50% 46%, #000 62%, transparent 100%); }
-.hero-image.active { opacity: 1; }
+/* Carrossel em cartões de arco: o ativo fica inteiro no centro e os vizinhos espiam dos lados. */
+.hero-image { position: absolute; top: 50%; left: 50%; height: 100%; width: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 25%; border-radius: 999px 999px 1.5rem 1.5rem; border: .3rem solid #fff; box-shadow: 0 1.5rem 3rem rgba(116, 73, 61, .22); cursor: pointer; transition: transform .7s cubic-bezier(.4, 0, .2, 1), opacity .7s ease, filter .7s ease; }
+.hero-image[data-pos="0"] { z-index: 3; cursor: default; transform: translate(-50%, -50%); }
+.hero-image[data-pos="1"] { z-index: 2; transform: translate(calc(-50% + 52%), -50%) scale(.76); opacity: .8; filter: saturate(.85); }
+.hero-image:not([data-pos="0"]):not([data-pos="1"]) { z-index: 1; transform: translate(calc(-50% - 52%), -50%) scale(.76); opacity: .8; filter: saturate(.85); }
+.hero-image:not([data-pos="0"]):hover { opacity: 1; }
 .hero-visual::after { content: '✦'; position: absolute; right: 4%; top: 12%; color: var(--rose); font-size: 1.6rem; animation: float 5s ease-in-out infinite; }
 @keyframes float { 50% { transform: translateY(-10px) rotate(12deg); } }
 

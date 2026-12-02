@@ -64,6 +64,11 @@ export class HeroComponent implements OnInit, OnDestroy {
     this.current.update((value: number) => (value - 1 + this.slides.length) % this.slides.length);
   }
 
+  /** 0 = ativo, 1 = próximo, demais = anteriores (posição no carrossel de cartões). */
+  position(index: number): number {
+    return (index - this.current() + this.slides.length) % this.slides.length;
+  }
+
   goTo(index: number): void {
     this.current.set(index);
   }
