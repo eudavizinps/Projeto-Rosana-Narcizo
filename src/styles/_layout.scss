@@ -66,6 +66,10 @@ body {
 .estimate small { display: block; font-size: .68rem; color: #79615a; text-transform: uppercase; letter-spacing: .06em; }
 .estimate strong { display: block; margin: 2px 0; color: var(--rose-dark); font-family: var(--serif); font-size: 2rem; font-weight: 600; line-height: 1.1; }
 .estimate span { display: block; font-size: .72rem; color: #92584a; font-weight: 600; }
+.budget-submit { width: 100%; margin-top: 1rem; }
+.budget-submit:disabled, .budget-card select:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+.budget-feedback { margin: 1rem 0 0; padding: 0.75rem 0.875rem; border-radius: 0.75rem; background: #f3f8f1; color: #3f6b3a; font-size: .8rem; line-height: 1.5; text-align: center; }
+.budget-error { background: #fdeeee; color: #a33a35; }
 .microcopy { display: flex; align-items: center; justify-content: center; gap: 0.375rem; margin: 0.75rem 0 0; color: var(--muted); font-size: .7rem; }
 .check-icon { width: 0.8125rem; height: 0.8125rem; color: var(--rose-dark); flex-shrink: 0; }
 .budget-close { position: absolute; top: 0.625rem; right: 0.875rem; z-index: 5; width: 2.125rem; height: 2.125rem; border: 0; border-radius: 50%; background: transparent; color: var(--rose-dark); font-size: 1.7rem; line-height: 1; cursor: pointer; }

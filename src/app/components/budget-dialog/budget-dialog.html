@@ -13,7 +13,7 @@
       </svg>
       <span class="sparkle-star" aria-hidden="true">✦</span>
 
-      <form id="orcamento" class="budget-card" (submit)="$event.preventDefault()">
+      <form id="orcamento" class="budget-card" (submit)="$event.preventDefault(); submit()">
         <p class="budget-title"><span>✦</span> Faça seu orçamento <span>✦</span></p>
 
         <label>
@@ -23,12 +23,9 @@
             </svg>
             Serviço
           </span>
-          <select aria-label="Serviço">
-            <option>Selecione o serviço</option>
-            <option>Maquiagem</option>
-            <option>Penteado</option>
-            <option>Produção completa para noiva</option>
-            <option>Madrinhas & Convidadas</option>
+          <select aria-label="Serviço" [value]="service()" (change)="service.set($any($event.target).value)">
+            <option value="">Selecione o serviço</option>
+            @for (item of services; track item) { <option [value]="item">{{ item }}</option> }
           </select>
         </label>
 
@@ -39,7 +36,23 @@
             </svg>
             Data do evento
           </span>
-          <input type="date" aria-label="Data do evento" />
+          <select aria-label="Data do evento" [disabled]="status() === 'loading' || !dates().length" [value]="date()" (change)="pickDate($any($event.target).value)">
+            <option value="">{{ status() === 'loading' ? 'Carregando datas…' : dates().length ? 'Selecione a data' : 'Sem datas disponíveis' }}</option>
+            @for (d of dates(); track d) { <option [value]="d">{{ formatDate(d) }}</option> }
+          </select>
+        </label>
+
+        <label>
+          <span class="field-title">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+            </svg>
+            Horário
+          </span>
+          <select aria-label="Horário" [disabled]="!date()" [value]="time()" (change)="time.set($any($event.target).value)">
+            <option value="">Selecione o horário</option>
+            @for (t of times(); track t) { <option [value]="t">{{ t }}</option> }
+          </select>
         </label>
 
         <label>
@@ -49,7 +62,7 @@
             </svg>
             Local
           </span>
-          <input type="text" placeholder="Informe o local" />
+          <input type="text" placeholder="Informe o local" aria-label="Local" maxlength="120" [value]="place()" (input)="place.set($any($event.target).value)" />
         </label>
 
         <label>
@@ -59,20 +72,51 @@
             </svg>
             Nº de pessoas
           </span>
-          <input type="number" min="1" value="1" placeholder="Quantidade de pessoas" />
+          <input type="number" min="1" max="20" aria-label="Número de pessoas" [value]="people()" (input)="people.set(+$any($event.target).value)" />
+        </label>
+
+        <label>
+          <span class="field-title">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+            Seu nome
+          </span>
+          <input type="text" autocomplete="name" placeholder="Nome completo" maxlength="80" [value]="name()" (input)="name.set($any($event.target).value)" />
+        </label>
+
+        <label>
+          <span class="field-title">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>
+            </svg>
+            WhatsApp
+          </span>
+          <input type="tel" autocomplete="tel" placeholder="(11) 90000-0000" maxlength="20" [value]="whatsapp()" (input)="whatsapp.set($any($event.target).value)" />
         </label>
 
         <div class="estimate">
           <small>Valor estimado</small>
-          <strong>R$ 1.890,00</strong>
-          <span>Sinal de 30%: R$ 567,00</span>
+          <strong>{{ service() ? formatMoney(total()) : 'Escolha o serviço' }}</strong>
+          @if (service()) { <span>Sinal de {{ depositPercent }}%: {{ formatMoney(deposit()) }}</span> }
         </div>
+
+        @if (status() === 'done') {
+          <p class="budget-feedback" role="status">
+            Horário reservado para {{ formatDate(date()) }} às {{ time() }}! A Rosana entrará em contato pelo WhatsApp com as instruções do sinal de {{ formatMoney(deposit()) }} para confirmar.
+          </p>
+        } @else {
+          @if (error()) { <p class="budget-feedback budget-error" role="alert">{{ error() }}</p> }
+          <button type="submit" class="button budget-submit" [disabled]="!canSubmit()">
+            {{ status() === 'sending' ? 'Enviando…' : 'Reservar horário' }}
+          </button>
+        }
 
         <p class="microcopy">
           <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
           </svg>
-          Sinal de 30% para confirmação da reserva
+          Sinal de {{ depositPercent }}% para confirmação da reserva
         </p>
       </form>
     </div>
