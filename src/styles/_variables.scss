@@ -1,22 +1,27 @@
 :root {
-  --paper: #fffaf7;
-  --cream: #f8eee8;
-  --cream-2: #f4e4dc;
-  --rose-50: #f7e3dc;
-  --rose-100: #edcfc4;
-  --rose: #c7836f;
-  --rose-dark: #a9604f;
-  --ink: #392c2a;
-  --muted: #77645f;
+  --paper: #fdf7f3;
+  --cream: #f8ede7;
+  --blush: #f5e2da;
+  --rose-50: #f9ebe5;
+  --rose-100: #efd3c8;
+  --rose: #c98b79;
+  --rose-dark: #a85f4e;
+  --gold: #d8a995;
+  --ink: #3a2c29;
+  --muted: #7a6560;
   --white: #fff;
-  --line: rgba(172, 111, 92, 0.2);
-  --shadow-soft: 0 18px 50px rgba(122, 76, 62, 0.1);
-  --shadow-card: 0 12px 30px rgba(116, 73, 61, 0.09);
-  --radius-sm: 12px;
-  --radius-md: 22px;
-  --radius-lg: 38px;
+  --line: rgba(176, 116, 98, 0.22);
+  --grad-rose: linear-gradient(135deg, #d9a392 0%, #c27d6b 55%, #b36a58 100%);
+  --shadow-soft: 0 1.375rem 3.75rem rgba(122, 76, 62, 0.12);
+  --shadow-card: 0 0.875rem 2.125rem rgba(116, 73, 61, 0.09);
+  --radius-sm: 0.75rem;
+  --radius-md: 1.375rem;
+  --radius-lg: 2.375rem;
   --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --sans: 'Manrope', 'Segoe UI', Arial, sans-serif;
-  --script: 'Segoe Script', 'Brush Script MT', cursive;
-  --page: min(1480px, calc(100% - 80px));
+  --script: 'Pinyon Script', 'Segoe Script', 'Brush Script MT', cursive;
+  --page: min(86rem, calc(100% - clamp(2rem, 6vw, 6rem)));
+  --header-h: 5.75rem;
+  // Ramo botânico em traço fino, usado como ornamento de fundo.
+  --branch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 300' fill='none' stroke='%23c98b79' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M80 290C75 220 85 130 100 10'/%3E%3Cpath d='M83 230C60 215 42 220 34 202C52 196 72 208 84 224'/%3E%3Cpath d='M87 180C108 162 126 168 132 150C116 144 96 156 86 174'/%3E%3Cpath d='M90 125C68 108 52 114 44 96C60 90 80 102 91 119'/%3E%3Cpath d='M94 75C112 60 124 64 128 48C114 44 100 52 93 68'/%3E%3C/svg%3E");
 }

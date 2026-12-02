@@ -1,6 +1,6 @@
 <section id="servicos" class="section services-section">
   <div class="section-lead compact-lead"><span class="eyebrow">Diferenciais RN</span><h2>Nossos<br />Diferenciais</h2><p>Mais que serviços, uma experiência completa pensada para você.</p><a class="text-link" routerLink="/sobre">Conheça como é diferente →</a></div>
   <div class="service-grid">
-    @for (service of services; track service[1]) {<article class="service-card"><span class="service-icon">{{ service[0] }}</span><h3>{{ service[1] }}</h3><p>{{ service[2] }}</p></article>}
+    @for (service of services; track service[1]) {<article class="service-card"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="service[0]" /></svg></span><h3>{{ service[1] }}</h3><p>{{ service[2] }}</p></article>}
   </div>
 </section>
