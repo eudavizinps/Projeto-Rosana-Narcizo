@@ -26,19 +26,19 @@ export class HeroComponent implements OnInit, OnDestroy {
       eyebrow: 'Maquiagem & Penteados',
       title: 'Assinamos momentos de beleza inesquecíveis',
       description: 'Realçamos a sua essência com sofisticação, cuidado e técnica. Do primeiro olhar no espelho até o último abraço, estamos com você, criando memórias reais para a vida toda com arte e alma.',
-      image: 'assets/images/hero/hero-noiva-1.jpg'
+      image: 'assets/images/hero/hero-maquiagem-sorriso.webp'
     },
     {
       eyebrow: 'Beleza para Noivas',
       title: 'Elegância que acompanha a sua história',
       description: 'Uma produção pensada para refletir quem você é e fazer cada fotografia atravessar o tempo com sofisticação e alma.',
-      image: 'assets/images/hero/hero-noiva-2.jpg'
+      image: 'assets/images/hero/hero-noiva-buque.webp'
     },
     {
       eyebrow: 'Atendimento Exclusivo',
       title: 'Seu grande dia, leve e sem complicações',
       description: 'Planejamento, delicadeza e uma equipe atenta a cada detalhe para você viver o momento por inteiro com calma e beleza.',
-      image: 'assets/images/hero/hero-noiva-3.jpg'
+      image: 'assets/images/hero/hero-noiva-lirios.webp'
     }
   ];
 

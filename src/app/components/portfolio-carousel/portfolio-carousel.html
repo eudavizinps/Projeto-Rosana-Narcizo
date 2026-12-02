@@ -14,17 +14,21 @@
         type="button"
         [class.active]="activeCategory() === category"
         [attr.aria-pressed]="activeCategory() === category"
-        (click)="activeCategory.set(category)"
+        (click)="selectCategory(category)"
       >{{ category }}</button>
     }
   </div>
 
   <div class="portfolio-grid">
-    @for (item of filteredItems(); track item.image) {
+    @for (item of shownItems(); track item.image) {
       <figure class="portfolio-card">
         <img [src]="item.image" [alt]="item.alt" loading="lazy" decoding="async" />
         <figcaption><small>{{ item.category }}</small><span>{{ item.title }}</span></figcaption>
       </figure>
     }
   </div>
+
+  @if (filteredItems().length > visibleCount()) {
+    <div class="portfolio-more"><button type="button" class="button button-outline" (click)="showMore()">Ver mais produções</button></div>
+  }
 </section>

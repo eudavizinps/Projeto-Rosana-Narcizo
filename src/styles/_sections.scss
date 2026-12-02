@@ -25,6 +25,7 @@
 .portfolio-filters button { min-height: 2.625rem; padding: 0.5rem 1.25rem; border: 1px solid var(--line); border-radius: 62.4375rem; background: rgba(255, 255, 255, .8); font-size: .74rem; cursor: pointer; transition: .2s ease; }
 .portfolio-filters button:hover, .portfolio-filters button.active { border-color: var(--rose); background: var(--grad-rose); color: #fff; }
 .portfolio-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.875rem, 1.8vw, 1.5rem); }
+.portfolio-more { display: flex; justify-content: center; margin-top: 2.5rem; }
 .portfolio-card { margin: 0; overflow: hidden; border-radius: 1.125rem; background: #fff; box-shadow: var(--shadow-card); transition: transform .3s ease; }
 .portfolio-card:hover { transform: translateY(-5px); }
 .portfolio-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; }
